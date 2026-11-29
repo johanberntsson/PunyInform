@@ -635,6 +635,7 @@ Constant _PARSENP_CHOOSEOBJ_WEIGHT = 1000;
 #Ifnot;
 			if(IsARoutine(_obj.parse_name)) {
 #Endif;
+				_result = 0;
 				if(meta == 0 || parent(_obj) ~= 0
 						|| _RoomLike(_obj) == false
 						|| DebugParseNameObject(_obj)) {

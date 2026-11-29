@@ -1,6 +1,7 @@
 Upcoming release:
 
 - Fixed transcription bug: _ReadPlayerInput now updates transcripts for z6 games
+- Fixed bug in _ParseNounPhrase, when iterating over all objects in debug mode, an object that had a parse_name/out_to routine and seemed to be a room would get the same number of matched words as the object that came just before it.
 
 =======
 v6.9: new feature release (8 Nov 2026)
