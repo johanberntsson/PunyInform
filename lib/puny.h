@@ -1003,7 +1003,11 @@ Constant ONE_SPACE_STRING = " ";
 		_PrintObjName(p_obj, FORM_INDEF);
 		if(_inv) {
 			inventory_stage = 2;
-			if(PrintOrRun(p_obj, invent, true)) rtrue;
+			if(PrintOrRun(p_obj, invent, true)) {
+				if(c_style & NEWLINE_BIT)
+					new_line;
+				rtrue;
+			}
 		}
 		_PrintAfterEntry(p_obj);
 	} else if(c_style & NEWLINE_BIT)
