@@ -959,6 +959,13 @@ Constant _PARSENP_CHOOSEOBJ_WEIGHT = 1000;
 		! is this a reply to the question?
 		_j = parse + 2;
 		_k = parse + 6;
+        if(parse->1 == 0) {
+			! there was no input. Restore the buffers and try again
+			_CopyInputArray(buffer2, buffer);
+			_CopyParseArray(parse2, parse);
+			num_words = parse -> 1;
+			jump _getnextnoun_recheck_noun;
+		}
 		if((_j-->0 ~= 0 && (_j-->0)->#dict_par1 & 129 == 128)) {
 			! the first word is not a verb, but is a noun. Assume
 			! a valid reply and add the other
@@ -2019,6 +2026,7 @@ Array guess_object-->5;
 	! Fail because the grammar line ends here but not the input
 	if(parser_phase == PHASE2) {
 		! last resort when no other error message printed
+print "a6^";
 		PrintMsg(MSG_PARSER_UNKNOWN_SENTENCE);
 	}
 	return wn - verb_wordnum;

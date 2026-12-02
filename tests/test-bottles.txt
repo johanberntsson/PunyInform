@@ -18,6 +18,27 @@ You can't use multiple objects with that verb.
 > give can to girl
 Do you mean the green can or the brown can?
 
+> take green can
+You already have it.
+
+> take can
+Do you mean the green can or the brown can?
+
+> 
+Do you mean the green can or the brown can?
+
+> 
+Do you mean the green can or the brown can?
+
+> take can
+Do you mean the green can or the brown can?
+
+> 
+Do you mean the green can or the brown can?
+
+> green
+You already have it.
+
 > quit
 Are you sure you want to quit? yes
 
