@@ -2026,7 +2026,6 @@ Array guess_object-->5;
 	! Fail because the grammar line ends here but not the input
 	if(parser_phase == PHASE2) {
 		! last resort when no other error message printed
-print "a6^";
 		PrintMsg(MSG_PARSER_UNKNOWN_SENTENCE);
 	}
 	return wn - verb_wordnum;
