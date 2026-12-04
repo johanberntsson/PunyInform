@@ -665,7 +665,6 @@ Constant ONE_SPACE_STRING = " ";
 					if(_started) print (char) ')';
 					new_line;
 				}
-				c_style = c_style & ~ISARE_BIT;
 				PrintContentsFromR(0, child(p_obj));
 				if(_newline == 0) print (char) ')';
 			}
@@ -928,8 +927,10 @@ Constant ONE_SPACE_STRING = " ";
 					print (string) p_first_text;
 				else if(p_first_text ~= 0)
 					p_first_text(parent(p_obj));
-				if(c_style & ISARE_BIT)
+				if(c_style & ISARE_BIT) {
+					c_style = c_style & ~ISARE_BIT;
 					print (string) _IsAreString(PrintContentsFromR(1, p_obj));
+				}
 				if(p_first_text && c_style & NEWLINE_BIT ~= 0) new_line;
 			}
 			! Push obj onto queue, printing the object that is shifted out, if any
