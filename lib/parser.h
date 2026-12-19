@@ -1372,10 +1372,16 @@ Constant _PARSENP_CHOOSEOBJ_WEIGHT = 1000;
 							_k = which_object--> (_i + 1);
 							if(_ObjInMultipleObjects(_k) == false) {
 								_j = (multiple_objects --> 0) + 1;
-								if(_j < MAX_MULTIPLE_OBJECTS) {
+								if(_j <= MAX_MULTIPLE_OBJECTS) {
 									multiple_objects --> 0 = _j;
 									multiple_objects --> _j = _k;
 								}
+#IfTrue RUNTIME_ERRORS > RTE_MINIMUM;
+								else {
+									_RunTimeError(ERR_TOO_MANY_MULTIPLEOBJ);
+									break;
+								}
+#EndIf;
 							}
 						}
 #IfDef DEBUG_PARSETOKEN;
@@ -1481,8 +1487,16 @@ Constant _PARSENP_CHOOSEOBJ_WEIGHT = 1000;
 				if(_ObjInMultipleObjects(_noun) == false) {
 					p_parse_pointer = _parse_plus_2 + 4 * (wn - 1);
 					_j = (multiple_objects --> 0) + 1;
-					multiple_objects --> 0 = _j;
-					multiple_objects --> _j = _noun;
+					if(_j <= MAX_MULTIPLE_OBJECTS) {
+						multiple_objects --> 0 = _j;
+						multiple_objects --> _j = _noun;
+					}
+#IfTrue RUNTIME_ERRORS > RTE_MINIMUM;
+					else {
+						_RunTimeError(ERR_TOO_MANY_MULTIPLEOBJ);
+						 break;
+					}
+#EndIf;
 				}
 				! check if we should continue: and or comma followed by a noun
 				_i = _CheckForAndObject(_parse_plus_2);
@@ -1588,9 +1602,16 @@ Constant _PARSENP_CHOOSEOBJ_WEIGHT = 1000;
 #Endif;
 		if(_addobj) {
 			_j = (multiple_objects --> 0) + 1;
-			multiple_objects --> 0 = _j;
-			multiple_objects --> _j = _obj;
-			!print "Adding ", (name) _obj, "^";
+			if(_j <= MAX_MULTIPLE_OBJECTS) {
+				multiple_objects --> 0 = _j;
+				multiple_objects --> _j = _obj;
+			}
+#IfTrue RUNTIME_ERRORS > RTE_MINIMUM;
+			else {
+				_RunTimeError(ERR_TOO_MANY_MULTIPLEOBJ);
+				rtrue;
+			}
+#EndIf;
 		}
 		@inc_chk _i _k ?~_next_obj;
 !	}

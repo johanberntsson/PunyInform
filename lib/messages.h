@@ -1300,6 +1300,7 @@ Constant ERR_NOT_FAKE_OBJ 8;
 Constant ERR_ILLEGAL_CHOOSEOBJNO 9;
 Constant ERR_BUFFER_OVERRUN 10;
 Constant ERR_UNSAFE_GRAMMAR_PROP 11;
+Constant ERR_TOO_MANY_MULTIPLEOBJ 12;
 
 [_RunTimeError p_err p_obj _parent;
 	print "^[PunyInform error: ";
@@ -1328,6 +1329,8 @@ Constant ERR_UNSAFE_GRAMMAR_PROP 11;
 			print "FakeObjToDirProp called with non-fakeobj";
 		ERR_ILLEGAL_CHOOSEOBJNO:
 			print "ChooseObjectsFinal_(Pick or Discard) called with nonexistent array index";
+		ERR_TOO_MANY_MULTIPLEOBJ:
+			print "Too many objects matching ALL or similar";
 #Ifdef DEBUG;
 		ERR_BUFFER_OVERRUN:
 			print "Buffer overrun: Printing too many characters to a buffer";
